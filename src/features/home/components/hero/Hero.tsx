@@ -1,26 +1,28 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import HeroTopbar from "../layout/HeroTopbar";
-import MegaMenu from "../layout/MegaMenu";
+import HeroTopbar from "./HeroTopbar";
+import MegaMenu from "./MegaMenu";
 
-import { heroSlides } from "../../features/home/data/heroSlides.mock";
-import { useHeroSlider } from "../../features/home/hooks/useHeroSlider";
+import { heroSlides } from "../../data/heroSlides.mock";
+import { useHeroSlider } from "../../hooks/useHeroSlider";
 
-import universityLogo from "../../assets/images/university-logo.png";
+import universityLogo from "../../../../assets/images/university-logo.png";
 
-function Hero() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+import "./Hero.css";
+
+const activeSlides = heroSlides
+  .filter((slide) => slide.isActive)
+  .sort((a, b) => a.order - b.order);
+
+interface HeroProps {
+  isMenuOpen: boolean;
+  onMenuToggle: () => void;
+}
+
+function Hero({ isMenuOpen, onMenuToggle }: HeroProps) {
   const [isVideoReady, setIsVideoReady] = useState(false);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
-
-  const activeSlides = useMemo(
-    () =>
-      heroSlides
-        .filter((slide) => slide.isActive)
-        .sort((a, b) => a.order - b.order),
-    [],
-  );
 
   const { currentSlideIndex, goToSlide } = useHeroSlider({
     slideCount: activeSlides.length,
@@ -29,9 +31,6 @@ function Hero() {
 
   const currentSlide = activeSlides[currentSlideIndex];
 
-  const handleMenuToggle = () => {
-    setIsMenuOpen((prev) => !prev);
-  };
 
   // مدیریت پخش و توقف ویدیو متناسب با اسلاید فعال
   useEffect(() => {
@@ -41,13 +40,13 @@ function Hero() {
       return;
     }
 
+    setIsVideoReady(false);
+
     if (currentSlide?.type === "video") {
       const playPromise = video.play();
 
       if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          // جلوگیری از خطای autoplay در مرورگر
-        });
+        playPromise.catch(() => {});
       }
     } else {
       video.pause();
@@ -96,7 +95,7 @@ function Hero() {
         <div className="hero-overlay"></div>
 
         {/* Topbar */}
-        <HeroTopbar isMenuOpen={isMenuOpen} onMenuToggle={handleMenuToggle} />
+        <HeroTopbar isMenuOpen={isMenuOpen} onMenuToggle={onMenuToggle} />
 
         {/* Quick Access */}
         <div className="hero-quick-access">
@@ -190,26 +189,19 @@ function Hero() {
         </div>
 
         {/* Hero Dots */}
-        <div className="hero-dots" id="heroDots">
-          {activeSlides.map((slide, index) => (
-            <span
-              className={index === currentSlideIndex ? "active" : ""}
-              data-slide={slide.id}
-              key={slide.id}
-              onClick={() => goToSlide(index)}
-              role="button"
-              tabIndex={0}
-              aria-label={`رفتن به اسلاید ${index + 1}`}
-              aria-current={index === currentSlideIndex ? "true" : undefined}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  goToSlide(index);
-                }
-              }}
-            ></span>
-          ))}
-        </div>
+<div className="hero-dots" id="heroDots">
+  {activeSlides.map((slide, index) => (
+    <button
+      className={index === currentSlideIndex ? "active" : ""}
+      data-slide={slide.id}
+      key={slide.id}
+      onClick={() => goToSlide(index)}
+      type="button"
+      aria-label={`رفتن به اسلاید ${index + 1}`}
+      aria-current={index === currentSlideIndex ? "true" : undefined}
+    />
+  ))}
+</div>
       </div>
 
       {/* Mega Menu */}

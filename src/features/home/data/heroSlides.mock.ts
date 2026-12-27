@@ -1,4 +1,4 @@
-import type { HeroSlide } from "../homeTypes";
+import type { HeroSlide } from "../types/hero.types";
 
 import heroVideo from "../../../assets/media/hero-video.mp4";
 import heroSlide01 from "../../../assets/images/hero-slide-01.jpg";

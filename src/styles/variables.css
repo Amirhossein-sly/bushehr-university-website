@@ -1,0 +1,16 @@
+:root {
+  --primary: #0b4f8a;
+  --primary-dark: #083c6b;
+  --secondary: #00a6d6;
+  --accent-green: #2e7d32;
+  --warning: #f57c00;
+  --error: #d32f2f;
+  --white: #ffffff;
+  --ink: #1a2027;
+  --slate: #6b7280;
+  --bg-light: #f5f7fa;
+  --border: #e6e9ee;
+
+  --section-gap: 28px;
+  --gutter: 16px;
+}

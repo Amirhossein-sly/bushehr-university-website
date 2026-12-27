@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 
 interface UseHeroSliderOptions {
@@ -11,18 +12,11 @@ export function useHeroSlider({
 }: UseHeroSliderOptions) {
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
 
-  // اگر تعداد اسلایدها تغییر کرد، اندیس را معتبر نگه می‌داریم.
-  useEffect(() => {
-    setCurrentSlideIndex((currentIndex) => {
-      if (slideCount <= 0) {
-        return 0;
-      }
+  const safeSlideIndex =
+    slideCount <= 0 || currentSlideIndex >= slideCount
+      ? 0
+      : currentSlideIndex;
 
-      return currentIndex >= slideCount ? 0 : currentIndex;
-    });
-  }, [slideCount]);
-
-  // چرخش خودکار اسلایدها
   useEffect(() => {
     if (slideCount <= 1) {
       return;
@@ -39,7 +33,6 @@ export function useHeroSlider({
     };
   }, [slideCount, interval]);
 
-  // انتخاب مستقیم اسلاید
   const goToSlide = (index: number) => {
     if (index < 0 || index >= slideCount) {
       return;
@@ -49,7 +42,7 @@ export function useHeroSlider({
   };
 
   return {
-    currentSlideIndex,
+    currentSlideIndex: safeSlideIndex,
     goToSlide,
   };
 }
