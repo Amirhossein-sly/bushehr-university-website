@@ -3,6 +3,7 @@ import { Outlet } from "react-router";
 import { useState } from "react";
 
 import MobileNavbar from "../components/layout/MobileNavbar";
+import SiteFooter from "../components/layout/footer";
 
 function MainLayout() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -26,6 +27,7 @@ function MainLayout() {
           }}
         />
       </main>
+      <SiteFooter />
     </>
   );
 }

@@ -1,5 +1,7 @@
+
 /**
- * Relative API paths used by the frontend. Replace with backend routes when the API contract is supplied.
+ * Relative API paths used by the frontend.
+ * Replace with backend routes when the API contract is supplied.
  */
 export const API_ENDPOINTS = {
   home: {
@@ -14,5 +16,11 @@ export const API_ENDPOINTS = {
     multimedia: "/api/v1/home/multimedia",
     healthProfile: "/api/v1/home/health-profile",
     guide: "/api/v1/home/guide",
+    presidents: "/api/v1/home/presidents",
+  },
+
+  site: {
+    footer: "/api/v1/site/footer",
+    footerNewsletter: "/api/v1/site/footer/newsletter-subscriptions",
   },
 } as const;

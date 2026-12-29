@@ -10,6 +10,7 @@ import EventsSection from "../components/events/EventsSection";
 import MultimediaSection from "../components/multimedia/MultimediaSection";
 import HealthProfileSection from "../components/health-profile/HealthProfileSection";
 import GuideSection from "../components/guide/GuideSection";
+import PresidentsSection from "../components/presidents";
 
 interface HomePageContext {
   isMenuOpen: boolean;
@@ -31,6 +32,7 @@ function HomePage() {
       <MultimediaSection />
       <HealthProfileSection />
       <GuideSection />
+      <PresidentsSection />
     </>
   );
 }

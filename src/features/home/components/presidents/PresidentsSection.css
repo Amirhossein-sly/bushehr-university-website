@@ -1,0 +1,55 @@
+.presidents-card {
+  max-width: 100%;
+  margin: var(--section-gap) 0 0;
+  padding: 0 var(--gutter);
+  overflow: hidden;
+}
+.presidents-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.presidents-head .ph-title { margin: 0; color: var(--ink); font-size: 14px; font-weight: 800; white-space: nowrap; }
+.presidents-head .ph-line { flex: 1; min-width: 0; height: 1px; background: var(--border); }
+.ph-viewall { display: flex; align-items: center; gap: 4px; flex-shrink: 0; padding: 0; border: 0; background: none; color: var(--primary); font-family: inherit; font-size: 11.5px; font-weight: 700; white-space: nowrap; text-decoration: none; }
+.ph-viewall svg { width: 12px; height: 12px; }
+.presidents-row { display: block; min-width: 0; }
+.ph-nav, .presidents-dots { display: none; }
+.ph-nav { align-items: center; justify-content: center; flex-shrink: 0; width: 30px; height: 30px; min-width: 30px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: var(--white); color: var(--primary); cursor: pointer; }
+.ph-nav:hover:not(:disabled) { border-color: var(--primary); background: var(--primary); color: var(--white); }
+.ph-nav:disabled { opacity: .55; cursor: default; }
+.ph-nav svg { width: 14px; height: 14px; }
+.presidents-grid { position: relative; display: flex; flex-direction: column-reverse; min-width: 0; }
+.presidents-grid::before { content: ""; position: absolute; top: 26px; right: 16px; bottom: 26px; width: 2px; background: var(--border); }
+.president-card { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 14px; min-width: 0; padding: 8px 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; text-align: start; text-decoration: none; }
+.president-avatar { z-index: 1; display: flex; grid-row: 1 / span 2; align-items: center; justify-content: center; width: 34px; height: 34px; margin: 0; overflow: hidden; border: 2px solid #cfd8e3; border-radius: 50%; background: var(--white); color: var(--slate); }
+.president-avatar svg { width: 16px; height: 16px; }
+.president-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.president-card.is-current .president-avatar { border-color: var(--primary); background: var(--primary); color: var(--white); }
+.president-card .p-name { margin: 0 0 1px; overflow: hidden; color: var(--ink); font-size: 13px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.president-card .p-term { color: var(--slate); font-size: 11px; }
+.presidents-status { padding: 16px; color: var(--slate); text-align: center; }
+
+@media (min-width: 601px) {
+  .presidents-card { max-width: 1320px; margin: var(--section-gap) auto 0; padding: 0 var(--gutter); overflow: visible; }
+  .presidents-head { gap: 18px; margin-bottom: 26px; }
+  .presidents-head .ph-title { font-size: 17px; }
+  .ph-viewall { gap: 6px; padding: 9px 16px; border-radius: 20px; background: var(--primary); color: var(--white); font-size: 12.5px; font-weight: 600; }
+  .ph-viewall:hover { background: var(--secondary); color: var(--white); }
+  .ph-viewall svg { width: 14px; height: 14px; }
+  /* Keep the physical control positions independent of the page RTL direction:
+     * ChevronRight stays on the right, ChevronLeft stays on the left. */
+  .presidents-row { display: flex; flex-direction: row; direction: ltr; align-items: center; gap: 14px; min-width: 0; }
+  .presidents-row > .ph-nav:first-child { order: 3; }
+  .presidents-row > .presidents-grid { order: 2; direction: rtl; }
+  .presidents-row > .ph-nav:last-child { order: 1; }
+  .ph-nav { display: flex; width: 36px; height: 36px; min-width: 36px; }
+  .ph-nav svg { width: 16px; height: 16px; }
+  .presidents-grid { display: grid; flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .presidents-grid::before { content: none; }
+  .president-card { display: block; padding: 22px 14px; border-radius: 12px; background: var(--white); box-shadow: 0 4px 16px rgba(11,79,138,.07); text-align: center; }
+  .president-avatar, .president-card.is-current .president-avatar { width: 84px; height: 84px; margin: 0 auto 14px; border: 2px solid var(--primary); background: var(--bg-light); color: var(--primary); }
+  .president-avatar svg { width: 38px; height: 38px; }
+  .president-card .p-name { margin-bottom: 6px; overflow: visible; font-size: 13.5px; text-overflow: clip; white-space: normal; }
+  .president-card .p-term { font-size: 11.5px; }
+  .presidents-dots { display: flex; justify-content: center; gap: 6px; margin-top: 22px; }
+  .presidents-dots button { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 50%; background: #d7dce3; cursor: pointer; }
+  .presidents-dots button.active { width: 18px; border-radius: 4px; background: var(--primary); }
+}
+@media (min-width: 901px) { .presidents-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
