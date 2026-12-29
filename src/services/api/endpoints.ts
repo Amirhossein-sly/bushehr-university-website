@@ -11,5 +11,8 @@ export const API_ENDPOINTS = {
     announcements: "/api/v1/home/announcements",
     tenders: "/api/v1/home/tenders",
     events: "/api/v1/home/events",
+    multimedia: "/api/v1/home/multimedia",
+    healthProfile: "/api/v1/home/health-profile",
+    guide: "/api/v1/home/guide",
   },
 } as const;

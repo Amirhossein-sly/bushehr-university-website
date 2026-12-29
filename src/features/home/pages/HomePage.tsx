@@ -7,6 +7,9 @@ import ScienceSection from "../components/science/ScienceSection";
 import LifeHealthSection from "../components/life-health/LifeHealthSection";
 import AnnouncementsTendersSection from "../components/announcements-tenders/AnnouncementsTendersSection";
 import EventsSection from "../components/events/EventsSection";
+import MultimediaSection from "../components/multimedia/MultimediaSection";
+import HealthProfileSection from "../components/health-profile/HealthProfileSection";
+import GuideSection from "../components/guide/GuideSection";
 
 interface HomePageContext {
   isMenuOpen: boolean;
@@ -25,6 +28,9 @@ function HomePage() {
       <LifeHealthSection />
       <AnnouncementsTendersSection />
       <EventsSection />
+      <MultimediaSection />
+      <HealthProfileSection />
+      <GuideSection />
     </>
   );
 }

@@ -1,0 +1,280 @@
+/* Mobile-first styles extracted from the source template. */
+.health-profile {
+  max-width: 1320px;
+  margin: var(--section-gap) auto 0;
+  padding: 0 var(--gutter);
+}
+.health-profile__inner {
+  padding: 14px 16px;
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(11, 79, 138, 0.08);
+}
+.health-profile__title {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+.health-profile__tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 6px;
+  margin: 0 -16px 10px;
+  padding: 0 16px 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  direction: rtl;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.health-profile__tabs::-webkit-scrollbar,.health-profile__county-chips::-webkit-scrollbar { display: none; }
+.health-profile__tab {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: #f1f4f8;
+  color: var(--slate);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.health-profile__tab:hover { border-color: var(--secondary); color: var(--primary); }
+.health-profile__tab.is-active { background: var(--warning); border-color: var(--warning); color: var(--white); }
+.health-profile__stats {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 6px;
+  padding: 0 0 12px;
+}
+.health-profile__stats-title {
+  grid-column: 1 / -1;
+  margin: 0 0 2px;
+  color: var(--slate);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.health-profile__stat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--bg-light);
+  text-align: start;
+}
+.health-profile__stat:last-child { grid-column: 1 / -1; grid-template-columns: auto 1fr auto; }
+.health-profile__stat:last-child .health-profile__stat-label { grid-column: 2; grid-row: 1 / span 2; }
+.health-profile__stat:last-child .health-profile__stat-number { grid-column: 3; grid-row: 1 / span 2; }
+.health-profile__stat-ring {
+  display: flex;
+  grid-row: 1 / span 2;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 1.5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,var(--primary),var(--secondary));
+}
+.health-profile__stat-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #e4f1f9;
+}
+.health-profile__stat-circle svg { width: 15px; height: 15px; color: var(--primary); }
+.health-profile__stat-number { color: var(--ink); font-size: 18px; font-weight: 800; line-height: 1.25; }
+.health-profile__stat-label { margin-top: 0; color: var(--slate); font-size: 10.5px; line-height: 1.4; }
+.health-profile__body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 26px; }
+.health-profile__map { display: none; position: relative; flex: 1 1 320px; max-width: 380px; isolation: isolate; }
+.health-profile__map img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.health-profile__map-hotspot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--county,transparent);
+  mix-blend-mode: color;
+  cursor: pointer;
+}
+.health-profile__map-hotspot:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; }
+.health-profile__map-hotspot[data-county="دیلم"] { --county:#1e90d8; }
+.health-profile__map-hotspot[data-county="گناوه"] { --county:#f28c28; }
+.health-profile__map-hotspot[data-county="دشتستان"] { --county:#4caf50; }
+.health-profile__map-hotspot[data-county="بوشهر"] { --county:#e5486a; }
+.health-profile__map-hotspot[data-county="تنگستان"] { --county:#8e5bd6; }
+.health-profile__map-hotspot[data-county="دشتی"] { --county:#f2c200; }
+.health-profile__map-hotspot[data-county="دیر"] { --county:#14b8a6; }
+.health-profile__map-hotspot[data-county="جم"] { --county:#d946a8; }
+.health-profile__map-hotspot[data-county="کنگان"] { --county:#a9743c; }
+.health-profile__map-hotspot[data-county="عسلویه"] { --county:#e2573b; }
+.health-profile__county-panel {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  column-gap: 6px;
+  flex: 1 1 340px;
+  margin-top: auto;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--border);
+}
+.health-profile__county-panel::before {
+  content: "اطلاعات شهرستان";
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin-bottom: 6px;
+  color: var(--slate);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.health-profile__county-chips {
+  display: flex;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  gap: 6px;
+  margin: 0 -16px 8px;
+  padding: 2px 16px;
+  overflow-x: auto;
+  direction: rtl;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.health-profile__county-chip {
+  flex: 0 0 auto;
+  padding: 5px 11px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: #f1f4f8;
+  color: var(--slate);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease,color .15s ease;
+}
+.health-profile__county-chip:hover { color: var(--primary); }
+.health-profile__county-chip.is-active { background: var(--primary); color: var(--white); }
+.health-profile__county-title {
+  display: flex;
+  grid-column: 1 / span 2;
+  grid-row: 3;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 800;
+}
+.health-profile__county-title svg { width: 18px; height: 18px; }
+.health-profile__county-link {
+  display: flex;
+  grid-column: 3 / span 2;
+  grid-row: 3;
+  align-items: center;
+  justify-self: end;
+  gap: 4px;
+  margin: 0 0 6px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.health-profile__county-link svg { width: 12px; height: 12px; }
+.health-profile__county-row {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--bg-light);
+  color: var(--slate);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+.health-profile__county-row strong { color: var(--ink); font-size: 14px; font-weight: 800; }
+.health-profile__status { margin: 0; padding: 20px; color: var(--slate); text-align: center; }
+
+@media (min-width: 601px) {
+  .health-profile__inner { padding: 20px 22px 26px; }
+  .health-profile__title { margin-bottom: 16px; font-size: 16px; font-weight: 700; }
+  .health-profile__tabs { gap: 8px; margin: 0 0 16px; padding: 4px 2px 10px; }
+  .health-profile__tab { padding: 8px 18px; border-color: var(--border); border-radius: 20px; background: var(--white); font-size: 12.5px; }
+  .health-profile__tab.is-active { border-color: var(--warning); background: var(--warning); }
+  .health-profile__stats { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; padding: 10px 0 26px; }
+  .health-profile__stats::before { content: none; }
+  .health-profile__stat { display: flex; flex-direction: column; align-items: center; padding: 0 6px; background: none; border-radius: 0; text-align: center; }
+  .health-profile__stat:last-child { grid-column: auto; grid-template-columns: none; }
+  .health-profile__stat-ring { width: 92px; height: 92px; margin: 0 auto 14px; padding: 4px; }
+  .health-profile__stat-circle svg { width: 36px; height: 36px; }
+  .health-profile__stat-number { font-size: 24px; line-height: normal; }
+  .health-profile__stat-label { margin-top: 6px; font-size: 11.5px; line-height: 1.6; }
+  .health-profile__county-panel::before,.health-profile__county-chips { display: none; }
+  .health-profile__county-panel { display: block; padding: 18px 20px; border-top: 0; border-radius: 12px; background: var(--bg-light); }
+  .health-profile__county-title { gap: 8px; margin-bottom: 14px; font-size: 15px; font-weight: 700; }
+  .health-profile__county-row { flex-direction: row; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border); border-radius: 0; background: none; color: inherit; font-size: 12.5px; line-height: normal; }
+  .health-profile__county-row strong { font-size: inherit; font-weight: 700; }
+  .health-profile__county-link { display: inline-flex; gap: 6px; margin: 14px 0 0; padding: 9px 16px; border-radius: 8px; background: var(--primary); color: var(--white); font-size: 12.5px; font-weight: 600; white-space: normal; }
+  .health-profile__county-link:hover { background: var(--secondary); }
+  .health-profile__county-link svg { width: 14px; height: 14px; }
+  .health-profile__map { display: block; }
+}
+
+@media (min-width: 1025px) {
+  .health-profile__inner { display: grid; grid-template-columns: 380px 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 28px; align-items: start; padding: 22px 26px 26px; }
+  .health-profile__body { display: contents; }
+  .health-profile__map { grid-column: 1; grid-row: 1 / span 3; flex: none; width: 100%; max-width: none; }
+  .health-profile__title { grid-column: 2 / span 2; grid-row: 1; }
+  .health-profile__tabs { grid-column: 2 / span 2; grid-row: 2; flex-wrap: wrap; overflow: visible; }
+  .health-profile__county-panel { display: grid; grid-column: 2; grid-row: 3; grid-template-columns: 1fr auto; align-items: center; flex: none; margin-top: 0; padding: 0; border-radius: 0; background: none; }
+  .health-profile__county-title { grid-column: 1; grid-row: 1; margin: 0 0 4px; font-size: 14px; font-weight: 800; }
+  .health-profile__county-link { grid-column: 2; grid-row: 1; margin: 0 0 4px; padding: 0; border-radius: 0; background: none; color: var(--primary); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .health-profile__county-link:hover { background: none; }
+  .health-profile__county-link svg { width: 12px; height: 12px; }
+  .health-profile__county-row { flex-direction: row; grid-column: 1 / -1; align-items: center; justify-content: flex-start; gap: 10px; margin-top: 6px; padding: 10px 12px; border: 0; border-radius: 12px; background: var(--bg-light); color: var(--ink); font-size: 12.5px; }
+  .health-profile__county-row::before { content: ""; flex: none; width: 30px; height: 30px; border-radius: 50%; background: #e4f1f9 center / 15px no-repeat; }
+  .health-profile__county-row--treatment::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B4F8A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E"); }
+  .health-profile__county-row--health::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B4F8A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z'/%3E%3C/svg%3E"); }
+  .health-profile__county-row--emergency::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B4F8A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7l1-8z'/%3E%3C/svg%3E"); }
+  .health-profile__county-row--population::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B4F8A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'/%3E%3C/svg%3E"); }
+  .health-profile__county-row strong { margin-inline-start: auto; font-size: 15px; font-weight: 800; }
+  .health-profile__stats { display: block; grid-column: 3; grid-row: 3; padding: 0; }
+  .health-profile__stats-title { display: block; margin: 0 0 8px; color: var(--primary); font-size: 14px; font-weight: 800; line-height: 1.6; }
+  .health-profile__stat {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 10px;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--bg-light);
+    text-align: start;
+  }
+  .health-profile__stat:first-child { margin-top: 0; }
+  .health-profile__stat:last-child { grid-column: auto; grid-template-columns: auto 1fr auto; }
+  .health-profile__stat-ring { grid-row: 1 / span 2; width: 32px; height: 32px; margin: 0; padding: 1.5px; }
+  .health-profile__stat-circle svg { width: 15px; height: 15px; }
+  .health-profile__stat-label { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink); }
+  .health-profile__stat-number { grid-column: 3; grid-row: 1 / span 2; font-size: 16px; font-weight: 800; line-height: 1.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .health-profile__tab,.health-profile__county-chip { transition: none; }
+}

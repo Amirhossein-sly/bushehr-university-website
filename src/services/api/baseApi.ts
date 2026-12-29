@@ -7,6 +7,6 @@ export const baseApi = createApi({
     // Keep it empty while using the local Vite mock API.
     baseUrl: import.meta.env.VITE_API_BASE_URL ?? "",
   }),
-  tagTypes: ["HeroSlides", "News", "Systems", "ScienceHighlights", "LifeHealth", "Announcements", "Tenders", "Events"],
+  tagTypes: ["HeroSlides", "News", "Systems", "ScienceHighlights", "LifeHealth", "Announcements", "Tenders", "Events", "Multimedia", "HealthProfile", "Guide"],
   endpoints: () => ({}),
 });

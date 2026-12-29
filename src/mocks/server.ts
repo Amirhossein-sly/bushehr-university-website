@@ -6,6 +6,9 @@ import { lifeHealthMock } from "./data/life-health.mock";
 import { announcementsMock } from "./data/announcements.mock";
 import { tendersMock } from "./data/tenders.mock";
 import { eventsMock } from "./data/events.mock";
+import { multimediaMock } from "./data/multimedia.mock";
+import { healthProfileMock } from "./data/health-profile.mock";
+import { guideMock } from "./data/guide.mock";
 
 const mockResponses: Record<string, unknown> = {
   "/api/v1/home/hero-slides": heroSlidesMock,
@@ -16,6 +19,9 @@ const mockResponses: Record<string, unknown> = {
   "/api/v1/home/announcements": announcementsMock,
   "/api/v1/home/tenders": tendersMock,
   "/api/v1/home/events": eventsMock,
+  "/api/v1/home/multimedia": multimediaMock,
+  "/api/v1/home/health-profile": healthProfileMock,
+  "/api/v1/home/guide": guideMock,
 };
 
 export function getMockResponse(pathname: string): unknown | undefined {

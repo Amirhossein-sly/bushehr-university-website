@@ -8,6 +8,9 @@ import type { ScienceHighlightsResponse } from "../../features/home/types/scienc
 import type { LifeHealthData } from "../../features/home/types/life-health.types";
 import type { HomeNoticeList } from "../../features/home/types/announcements-tenders.types";
 import type { HomeEventsResponse } from "../../features/home/types/events.types";
+import type { HomeMultimediaResponse } from "../../features/home/types/multimedia.types";
+import type { HealthProfileResponse } from "../../features/home/types/health-profile.types";
+import type { GuideData } from "../../features/home/types/guide.types";
 
 interface ApiResponse<T> { data: T; }
 
@@ -53,6 +56,21 @@ export const homeApi = baseApi.injectEndpoints({
       transformResponse: (response: ApiResponse<HomeEventsResponse>) => response.data,
       providesTags: ["Events"],
     }),
+    getHomeMultimedia: builder.query<HomeMultimediaResponse, void>({
+      query: () => API_ENDPOINTS.home.multimedia,
+      transformResponse: (response: ApiResponse<HomeMultimediaResponse>) => response.data,
+      providesTags: ["Multimedia"],
+    }),
+    getGuide: builder.query<GuideData, void>({
+      query: () => API_ENDPOINTS.home.guide,
+      transformResponse: (response: ApiResponse<GuideData>) => response.data,
+      providesTags: ["Guide"],
+    }),
+    getHealthProfile: builder.query<HealthProfileResponse, void>({
+      query: () => API_ENDPOINTS.home.healthProfile,
+      transformResponse: (response: ApiResponse<HealthProfileResponse>) => response.data,
+      providesTags: ["HealthProfile"],
+    }),
   }),
   overrideExisting: false,
 });
@@ -66,4 +84,7 @@ export const {
   useGetAnnouncementsQuery,
   useGetTendersQuery,
   useGetHomeEventsQuery,
+  useGetHomeMultimediaQuery,
+  useGetHealthProfileQuery,
+  useGetGuideQuery,
 } = homeApi;
