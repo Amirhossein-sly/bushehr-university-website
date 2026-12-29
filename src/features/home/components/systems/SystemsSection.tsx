@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
-import { systemsMockData } from "../../data/systems.mock";
 import type { SystemsAudienceKey, UniversitySystem } from "../../types/systems.types";
 import SystemIcon from "./SystemIcon";
+import { useGetUniversitySystemsQuery } from "../../../../services/api/homeApi";
 
 import "./SystemsSection.css";
 
@@ -10,6 +10,7 @@ const MOBILE_QUERY = "(max-width: 600px)";
 const COLLAPSED_ITEMS = 4;
 
 function SystemsSection() {
+  const { data: systemsData, isLoading, isError } = useGetUniversitySystemsQuery();
   const [activeAudience, setActiveAudience] =
     useState<SystemsAudienceKey>("students");
   const [isExpanded, setIsExpanded] = useState(false);
@@ -119,7 +120,7 @@ function SystemsSection() {
   };
 
   const renderSystem = (system: UniversitySystem) => (
-    <a className="system-card" href={system.href} key={system.id}>
+    <a className="system-card" href={system.url ?? undefined} aria-disabled={!system.url} key={system.id}>
       <SystemIcon name={system.icon} />
       <span>{system.title}</span>
     </a>
@@ -139,7 +140,7 @@ function SystemsSection() {
           ref={rootRef}
         >
           <div className="systems-tabs" id="systemsTabs" role="tablist" aria-label="گروه مخاطبان سامانه‌ها">
-            {systemsMockData.tabs.map((tab) => (
+            {(systemsData?.tabs ?? []).map((tab) => (
               <a
                 aria-selected={activeAudience === tab.id}
                 className={`systems-tab${activeAudience === tab.id ? " active" : ""}`}
@@ -156,12 +157,18 @@ function SystemsSection() {
             ))}
           </div>
 
+          {isLoading || isError ? (
+            <p className="systems-api-status" role={isError ? "alert" : "status"}>
+              {isError ? "دریافت سامانه‌ها با خطا مواجه شد." : "در حال دریافت سامانه‌ها..."}
+            </p>
+          ) : null}
+
           <div
             className="systems-grid"
             ref={gridRef}
             style={animatedHeight === null ? undefined : { height: `${animatedHeight}px` }}
           >
-            {systemsMockData.systems.map(renderSystem)}
+            {(systemsData?.systems ?? []).map(renderSystem)}
           </div>
 
           <button

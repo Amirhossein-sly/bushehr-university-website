@@ -18,11 +18,11 @@ export interface SystemsAudienceTab {
 export interface UniversitySystem {
   id: string;
   title: string;
-  href: string;
+  url: string | null;
   icon: SystemIconKey;
 }
 
-/** Shared data contract for the mock data and the future API response. */
+/** Data contract returned by the university systems endpoint. */
 export interface SystemsData {
   tabs: SystemsAudienceTab[];
   systems: UniversitySystem[];

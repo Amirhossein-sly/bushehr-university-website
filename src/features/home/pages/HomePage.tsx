@@ -1,9 +1,12 @@
-
 import { useOutletContext } from "react-router";
 
 import Hero from "../components/hero/Hero";
 import NewsSection from "../components/news/NewsSection";
 import SystemsSection from "../components/systems/SystemsSection";
+import ScienceSection from "../components/science/ScienceSection";
+import LifeHealthSection from "../components/life-health/LifeHealthSection";
+import AnnouncementsTendersSection from "../components/announcements-tenders/AnnouncementsTendersSection";
+import EventsSection from "../components/events/EventsSection";
 
 interface HomePageContext {
   isMenuOpen: boolean;
@@ -11,18 +14,17 @@ interface HomePageContext {
 }
 
 function HomePage() {
-  const { isMenuOpen, onMenuToggle } =
-    useOutletContext<HomePageContext>();
+  const { isMenuOpen, onMenuToggle } = useOutletContext<HomePageContext>();
 
   return (
     <>
-      <Hero
-        isMenuOpen={isMenuOpen}
-        onMenuToggle={onMenuToggle}
-      />
-
+      <Hero isMenuOpen={isMenuOpen} onMenuToggle={onMenuToggle} />
       <NewsSection />
       <SystemsSection />
+      <ScienceSection />
+      <LifeHealthSection />
+      <AnnouncementsTendersSection />
+      <EventsSection />
     </>
   );
 }

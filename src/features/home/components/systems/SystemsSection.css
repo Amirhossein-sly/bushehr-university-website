@@ -290,3 +290,13 @@
     grid-template-columns: repeat(5, 1fr);
   }
 }
+
+
+/* API request feedback shown only before data arrives or after a request error. */
+.systems-api-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 1rem;
+  color: #fff;
+  text-align: center;
+}

@@ -1,16 +1,85 @@
-# React + Vite
+# Bushehr University Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React + TypeScript + Vite application for the Bushehr University of Medical Sciences website.
 
-Currently, two official plugins are available:
+## Architecture
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The homepage features use RTK Query as their only data-access layer. UI components do not import mock fixtures directly.
 
-## React Compiler
+```text
+src/
+├── services/
+│   └── api/
+│       ├── baseApi.ts
+│       ├── endpoints.ts
+│       └── homeApi.ts
+├── mocks/
+│   ├── data/
+│   │   ├── hero-slides.mock.ts
+│   │   ├── home-news.mock.ts
+│   │   └── systems.mock.ts
+│   └── server.ts
+└── features/
+    └── home/
+        ├── components/
+        ├── hooks/
+        ├── pages/
+        └── types/
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `features`: UI, interaction logic, and TypeScript contracts.
+- `services/api`: RTK Query API definitions and centralized endpoint paths.
+- `mocks/data`: mock response payloads, kept separate from UI components.
+- `mocks/server.ts`: maps the local API paths to mock response payloads.
+- `vite.config.js`: development-only middleware that returns mock HTTP responses. The browser still makes normal `fetch` requests to the same paths used by RTK Query.
 
-## Expanding the Oxlint configuration
+## Homepage API paths
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+These are frontend placeholder paths. They are not confirmed backend URLs and must be reconciled with the backend team's API contract.
+
+| Feature | Method | Placeholder path |
+| --- | --- | --- |
+| Hero slides | GET | `/api/v1/home/hero-slides` |
+| Home news and ticker | GET | `/api/v1/home/news` |
+| University systems | GET | `/api/v1/home/systems` |
+
+All endpoints currently use the response envelope:
+
+```json
+{
+  "data": {}
+}
+```
+
+The `home/news` response contains `tickerMessage` and a `news` object with `featured`, `latest`, and `popular` collections. The systems response contains `tabs` and `systems`. The hero response is an array of slides.
+
+The `url` property for news items and university systems is `null` in mock data because the reference template does not provide their real destination URLs. The UI is already typed to accept the real URL string when the backend provides it.
+
+## Local development
+
+Copy `.env.example` to `.env` if needed.
+
+```env
+VITE_API_BASE_URL=
+VITE_USE_MOCK_API=true
+```
+
+With `VITE_USE_MOCK_API=true` (the default), the Vite development server answers the three API paths with mock payloads.
+
+When the backend is ready:
+
+```env
+VITE_API_BASE_URL=https://your-backend-host
+VITE_USE_MOCK_API=false
+```
+
+Replace the example host and the provisional endpoint paths in `src/services/api/endpoints.ts` with the values confirmed by the backend team. The UI components should not need changes for this switch.
+
+## Scripts
+
+```bash
+npm run dev
+npm run typecheck
+npm run lint
+npm run build
+```

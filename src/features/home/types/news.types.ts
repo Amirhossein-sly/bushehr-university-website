@@ -20,13 +20,20 @@ export interface NewsItem {
   dateBadge?: NewsDateBadge;
   imageUrl?: string;
   icon?: NewsIconKey;
-  href: string;
+  url: string | null;
   category?: string;
   views?: number;
 }
 
-export interface NewsMockData {
+export interface NewsCollections {
   featured: NewsItem[];
   latest: NewsItem[];
   popular: NewsItem[];
+}
+
+
+/** Response data returned by the home news endpoint. */
+export interface HomeNewsResponse {
+  tickerMessage: string;
+  news: NewsCollections;
 }

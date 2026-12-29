@@ -3,16 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import HeroTopbar from "./HeroTopbar";
 import MegaMenu from "./MegaMenu";
 
-import { heroSlides } from "../../data/heroSlides.mock";
 import { useHeroSlider } from "../../hooks/useHeroSlider";
+import { useGetHeroSlidesQuery } from "../../../../services/api/homeApi";
 
 import universityLogo from "../../../../assets/images/university-logo.png";
 
 import "./Hero.css";
-
-const activeSlides = heroSlides
-  .filter((slide) => slide.isActive)
-  .sort((a, b) => a.order - b.order);
 
 interface HeroProps {
   isMenuOpen: boolean;
@@ -20,6 +16,10 @@ interface HeroProps {
 }
 
 function Hero({ isMenuOpen, onMenuToggle }: HeroProps) {
+  const { data: slides = [] } = useGetHeroSlidesQuery();
+  const activeSlides = slides
+    .filter((slide) => slide.isActive)
+    .sort((a, b) => a.order - b.order);
   const [isVideoReady, setIsVideoReady] = useState(false);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -57,6 +57,12 @@ function Hero({ isMenuOpen, onMenuToggle }: HeroProps) {
     <>
       <div className="hero" id="page-top">
         {/* Hero Slides */}
+        {activeSlides.length === 0 ? (
+          <div className="hero-slide active">
+            <div className="hero-fallback-bg"></div>
+          </div>
+        ) : null}
+
         {activeSlides.map((slide, index) => (
           <div
             className={`hero-slide ${index === currentSlideIndex ? "active" : ""}`}
@@ -74,16 +80,16 @@ function Hero({ isMenuOpen, onMenuToggle }: HeroProps) {
                   loop
                   muted
                   playsInline
-                  poster={slide.poster ?? ""}
+                  poster={slide.posterUrl ?? ""}
                   onPlaying={() => setIsVideoReady(true)}
                   onError={() => setIsVideoReady(false)}
                 >
-                  <source src={slide.src} type="video/mp4" />
+                  <source src={slide.mediaUrl} type="video/mp4" />
                 </video>
               </>
             ) : (
               <img
-                src={slide.src}
+                src={slide.mediaUrl}
                 alt={slide.alt ?? ""}
                 decoding="async"
                 draggable={false}

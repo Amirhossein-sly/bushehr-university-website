@@ -1,0 +1,99 @@
+/* Extracted verbatim from source-template.html: زندگی و سلامت */
+.life-card {
+  position: relative;
+  max-width: 1320px;
+  margin: var(--section-gap) auto 0;
+  padding: 0 var(--gutter);
+}
+.life-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.life-head .lh-dash {
+  width: 20px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+.life-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.life-collage {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: 90px 90px;
+  gap: 12px;
+  margin-bottom: 0;
+}
+.life-tile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+  overflow: hidden;
+  border-radius: 10px;
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.life-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 40%,
+    rgba(0, 0, 0, 0.65) 100%
+  );
+}
+.life-tile span {
+  position: relative;
+  z-index: 1;
+}
+.life-tile.tall {
+  grid-row: 1 / 3;
+}
+.lt1 {
+  background: linear-gradient(135deg, #1a2440, #33507a);
+}
+.lt2 {
+  background: linear-gradient(135deg, #455a64, #78909c);
+}
+.lt3 {
+  background: linear-gradient(135deg, #0b4f8a, #00a6d6);
+}
+.lt4 {
+  background: linear-gradient(135deg, #37474f, #607d8b);
+}
+.lt5 {
+  background: linear-gradient(135deg, #2e7d32, #66bb6a);
+}
+.lt6 {
+  background: linear-gradient(135deg, #4e342e, #8d6e63);
+}
+
+/* The original template has no hover animation for these tiles. */
+.life-tile-skeleton {
+  background: var(--bg-light);
+  animation: life-health-pulse 1.2s ease-in-out infinite alternate;
+}
+.life-error {
+  margin: 0;
+  color: var(--slate);
+  font-size: 13px;
+}
+@keyframes life-health-pulse {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@media (min-width: 901px) {
+  .life-collage {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

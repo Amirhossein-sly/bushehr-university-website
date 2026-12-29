@@ -831,3 +831,12 @@
     transition: none;
   }
 }
+
+
+/* API request feedback; does not affect the loaded template layout. */
+.news-api-status {
+  width: 100%;
+  padding: 1.25rem;
+  color: var(--primary, #0b4f8a);
+  text-align: center;
+}

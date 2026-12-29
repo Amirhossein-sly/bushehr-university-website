@@ -1,9 +1,11 @@
-
-import { newsTickerMessage } from "../../data/news.mock";
 import { useNewsTicker } from "../../hooks/useNewsTicker";
 
-function NewsTicker() {
-  const { viewportRef, textRef } = useNewsTicker(newsTickerMessage);
+interface NewsTickerProps {
+  message: string;
+}
+
+function NewsTicker({ message }: NewsTickerProps) {
+  const { viewportRef, textRef } = useNewsTicker(message);
 
   return (
     <div className="news-ticker">

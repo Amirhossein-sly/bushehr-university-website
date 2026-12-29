@@ -7,8 +7,7 @@ import {
 } from "react";
 
 import NewsCard from "./NewsCard";
-import { newsMockData } from "../../data/news.mock";
-import type { NewsItem, NewsTabKey } from "../../types/news.types";
+import type { NewsCollections, NewsItem, NewsTabKey } from "../../types/news.types";
 
 const newsTabs: { key: NewsTabKey; label: string }[] = [
   { key: "featured", label: "اخبار برگزیده" },
@@ -110,7 +109,7 @@ function NewsListItem({ news }: { news: NewsItem }) {
   const month = news.dateBadge?.month ?? fallbackMonth;
 
   return (
-    <a className="list-item" href={news.href}>
+    <a className="list-item" href={news.url ?? undefined} aria-disabled={!news.url}>
       <div className="date-badge">
         <div className="d">{day}</div>
         <div className="m">{month}</div>
@@ -121,7 +120,11 @@ function NewsListItem({ news }: { news: NewsItem }) {
   );
 }
 
-function NewsHub() {
+interface NewsHubProps {
+  news: NewsCollections;
+}
+
+function NewsHub({ news }: NewsHubProps) {
   const [activeTab, setActiveTab] = useState<NewsTabKey>("featured");
   const [renderedTab, setRenderedTab] = useState<NewsTabKey>("featured");
   const [panelPhase, setPanelPhase] = useState<
@@ -141,7 +144,7 @@ function NewsHub() {
   const enterTimerRef = useRef<number | null>(null);
   const heightTimerRef = useRef<number | null>(null);
 
-  const activeNews = newsMockData[renderedTab];
+  const activeNews = news[renderedTab] ?? [];
 
   const clearTransitionTimers = useCallback(() => {
     if (leaveTimerRef.current !== null) {

@@ -55,7 +55,7 @@ function NewsIcon({ icon }: { icon?: NewsIconKey }) {
 
 function NewsCard({ news }: NewsCardProps) {
   return (
-    <a className="news-card" href={news.href}>
+    <a className="news-card" href={news.url ?? undefined} aria-disabled={!news.url}>
       <div className="news-thumb" aria-hidden="true">
         {news.imageUrl ? (
           <img src={news.imageUrl} alt="" />
