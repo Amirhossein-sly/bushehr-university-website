@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import MobileNavbar from "../components/layout/MobileNavbar";
 import SiteFooter from "../components/layout/footer";
+import SideNavigation from "../components/layout/side-navigation";
 
 function MainLayout() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -19,7 +20,7 @@ function MainLayout() {
         onMenuToggle={handleMenuToggle}
       />
 
-      <main>
+      <main id="page-top">
         <Outlet
           context={{
             isMenuOpen,
@@ -27,7 +28,9 @@ function MainLayout() {
           }}
         />
       </main>
+
       <SiteFooter />
+      <SideNavigation />
     </>
   );
 }

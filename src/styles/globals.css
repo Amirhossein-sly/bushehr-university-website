@@ -21,4 +21,6 @@ body {
   min-width: 320px;
   min-height: 100vh;
   font-family: "Vazirmatn Variable", sans-serif;
+  background: var(--bg-light);
+  color: var(--ink);
 }

@@ -1,0 +1,60 @@
+
+.side-nav {
+  position: fixed;
+  top: 50%;
+  z-index: 80;
+  transform: translateY(-50%);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 7px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(11, 79, 138, 0.18);
+}
+
+.side-nav.right {
+  right: 14px;
+}
+
+.side-nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.side-nav button:hover {
+  background: var(--bg-light);
+}
+
+.side-nav button.active {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.side-nav button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.side-nav .divider {
+  height: 1px;
+  margin: 2px 4px;
+  background: var(--border);
+}
+
+@media (min-width: 761px) {
+  .side-nav {
+    display: flex;
+  }
+}
